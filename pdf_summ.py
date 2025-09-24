@@ -53,21 +53,22 @@ def extract_topics_from_pdf(pdf_path, chunk_size=500):
 
     return topics
 
-summarizer = pipeline("summarization", model="t5-small")
+summarizer = pipeline("text-generation", model="google/flan-t5-base")
 
 summaries = []
 # 🔹 Example usage:
-pdf_path = "/Users/sukuna/Projects/college/static/sample.pdf"
+pdf_path = "/Users/sukuna/Projects/college/static/machine_learning_book.pdf"
 topics = extract_topics_from_pdf(pdf_path)
 # for i, t in enumerate(topics[:5]):  # show first 5 topics
-print(topics)
+# print(topics)
 for i, t in enumerate(topics):  # show first 5 topics
-    print(i)
-    summary = summarizer(t['content'], max_length=120, min_length=30, do_sample=False)
-    summaries.append(summary[0]['summary_text'])
+    # print(i)
+    summary = summarizer(t['content'], do_sample=False)
+    summaries.append(summary[0]['generated_text'])
     print(f"\n--- {t['title']} ---\n{t['content'][:300]}...")
 
-print(summaries)
+for i, s in enumerate(summaries):
+    print(f"\n=== Summary {i+1} ===\n{s}\n")
 # frontend = "*"
 # tools = "*"
 # pymupdf = "*"
